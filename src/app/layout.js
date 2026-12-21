@@ -3,7 +3,7 @@ import { HOTEL_CONFIG } from "@/lib/config";
 
 const metadataBaseUrl = HOTEL_CONFIG.defaultPublicUrl
   ? HOTEL_CONFIG.defaultPublicUrl
-  : "https://theskyyard.com";
+  : "https://reservation.theskyyard.com";
 
 export const metadata = {
   metadataBase: new URL(metadataBaseUrl),
