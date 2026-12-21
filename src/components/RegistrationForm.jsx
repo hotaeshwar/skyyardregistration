@@ -96,9 +96,9 @@ export default function RegistrationForm() {
       `Contact Number: ${phone.trim()}`,
       `Number of Persons: ${guests}`,
       `Date: ${formatReadableDate(date)}`,
-      `Time: ${timeslot}`,
+      `Table Reservation: ${timeslot}`,
       `Cuisine: ${cuisine}`,
-      `Hours: ${HOTEL_CONFIG.hours}`,
+      `Opening Hours: ${HOTEL_CONFIG.hours}`,
       "",
       "Please confirm my table reservation.",
     ];
@@ -122,31 +122,59 @@ export default function RegistrationForm() {
       {/* Main Responsive Card (Mobile, iPad Mini, iPad Air, iPad Pro, Desktop) */}
       <section className="gold-card w-full max-w-[540px] md:max-w-[700px] lg:max-w-[1000px] rounded-[2rem] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Brand / Bigger Logo & Hours Panel (dark obsidian so gold logo pops) */}
-          <div className="lg:col-span-5 bg-[#0b0a08] px-5 py-5 sm:px-8 sm:py-8 lg:px-8 lg:py-10 flex flex-col items-center justify-center text-center relative">
-            {/* Larger Responsive Hotel Logo (cropped transparent padding for zero excessive gap) */}
-            <div className="w-full max-w-[330px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[380px] aspect-[2.6/1] mx-auto overflow-hidden flex items-center justify-center">
+          {/* Brand / Cardless Drinks (Top) + Logo (Center) + Cardless Food (Bottom) Panel */}
+          <div className="lg:col-span-5 bg-white flex flex-col items-center justify-between gap-4 sm:gap-6 text-center relative">
+            {/* Top Cardless Drinks Image */}
+            <div className="w-full aspect-[16/9] overflow-hidden relative">
               <img
-                src={HOTEL_CONFIG.logoPath}
-                alt={`${HOTEL_CONFIG.name} - ${HOTEL_CONFIG.tagline}`}
-                className="w-[124%] max-w-none h-auto object-contain"
+                src="/drinks-top.jpg"
+                alt="Signature artisan drinks at The Sky Yard"
+                className="w-full h-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent"
               />
             </div>
 
-            <div className="mt-3 sm:mt-5">
-              <h1 className="font-serif-luxury text-3xl sm:text-4xl font-bold tracking-wide text-[#f7e07c] leading-tight">
-                Table Reservation
-              </h1>
+            {/* Center Logo + Title + Hours */}
+            <div className="w-full px-5 sm:px-8 flex flex-col items-center">
+              <div className="w-full max-w-[320px] sm:max-w-[350px] md:max-w-[370px] aspect-[2.7/1] mx-auto overflow-hidden flex items-center justify-center">
+                <img
+                  src={HOTEL_CONFIG.logoPath}
+                  alt={`${HOTEL_CONFIG.name} - ${HOTEL_CONFIG.tagline}`}
+                  className="w-[162%] max-w-none h-auto object-contain"
+                />
+              </div>
+
+              <div className="mt-2 sm:mt-3">
+                <h1 className="font-serif-luxury text-3xl sm:text-4xl font-bold tracking-wide gold-gradient-text leading-tight">
+                  Table Reservation
+                </h1>
+              </div>
+
+              <div className="mt-2 sm:mt-2.5 flex items-center justify-center gap-2 text-xs font-medium text-[#5c5340]">
+                <Clock className="w-3.5 h-3.5 text-[#b5892e]" />
+                <span>Open: {HOTEL_CONFIG.hours}</span>
+              </div>
             </div>
 
-            <div className="mt-3.5 sm:mt-5 flex items-center justify-center gap-2 text-xs font-medium text-[#e5cfa0]">
-              <Clock className="w-3.5 h-3.5 text-[#f7e07c]" />
-              <span>Open: {HOTEL_CONFIG.hours}</span>
+            {/* Bottom Cardless Food Image */}
+            <div className="w-full aspect-[16/9] overflow-hidden relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white to-transparent z-10"
+              />
+              <img
+                src="/food-bottom.jpg"
+                alt="Fine dining cuisine at The Sky Yard"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
           </div>
 
           {/* Form Fields Panel */}
-          <div className="lg:col-span-7 bg-white px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10 flex flex-col justify-center">
+          <div className="relative lg:col-span-7 bg-white px-5 py-7 sm:px-8 sm:py-9 md:px-10 md:py-10 flex flex-col justify-center">
             <div className="flex flex-col gap-5">
               <div>
                 <h2 className="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#14120e]">

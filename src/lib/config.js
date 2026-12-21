@@ -4,7 +4,7 @@ export const HOTEL_CONFIG = {
   hours: "11:00 AM - 11:30 PM",
   whatsappNumber: "916284359871",
   displayPhone: "+91 6284 359 871",
-  logoPath: "/skylogo1.png",
+  logoPath: "/logo4.png",
   defaultPublicUrl: process.env.NEXT_PUBLIC_SITE_URL || "",
 };
 
@@ -95,9 +95,9 @@ export function buildWhatsAppMessage({ name, date, timeslot, cuisine, origin }) 
     "",
     `*Name:* ${name.trim()}`,
     `*Date:* ${formattedDate}`,
-    `*Time Slot:* ${timeslot}`,
+    `*Table Reservation:* ${timeslot}`,
     `*Cuisine:* ${cuisine}`,
-    `*Hours:* ${HOTEL_CONFIG.hours}`,
+    `*Opening Hours:* ${HOTEL_CONFIG.hours}`,
   ];
 
   // Include the hosted logo link when running on a public domain
