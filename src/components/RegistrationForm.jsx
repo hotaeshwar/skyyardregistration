@@ -148,7 +148,7 @@ export default function RegistrationForm() {
               </div>
 
               <div className="mt-2 sm:mt-3">
-                <h1 className="font-serif-luxury text-3xl sm:text-4xl font-bold tracking-wide gold-gradient-text leading-tight">
+                <h1 className="font-serif-luxury text-3xl sm:text-4xl font-bold tracking-wide bg-gradient-to-r from-[#7c3f20] via-[#a85a30] to-[#683218] bg-clip-text text-transparent leading-tight">
                   Table Reservation
                 </h1>
               </div>
