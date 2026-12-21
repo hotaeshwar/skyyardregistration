@@ -23,7 +23,6 @@ import {
 } from "@/lib/config";
 
 const WHATSAPP_NUMBER = "916284359871";
-const DEFAULT_TIME_SLOT = "07:00 PM";
 
 function getTodayIsoDate() {
   const now = new Date();
@@ -38,8 +37,7 @@ export default function RegistrationForm() {
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
   const [today, setToday] = useState("");
-  const [timeslot, setTimeslot] = useState(DEFAULT_TIME_SLOT);
-  const [isTimeOpen, setIsTimeOpen] = useState(false);
+  const [timeslot, setTimeslot] = useState("");
   const [cuisine, setCuisine] = useState("Veg");
   const [guests, setGuests] = useState(1);
   const [submitted, setSubmitted] = useState(false);
@@ -51,7 +49,6 @@ export default function RegistrationForm() {
     console.log("[TableReservation] Form ready", {
       whatsappNumber: WHATSAPP_NUMBER,
       today: todayValue,
-      defaultTimeslot: DEFAULT_TIME_SLOT,
       defaultCuisine: "Veg",
       defaultGuests: 1,
     });
@@ -65,7 +62,6 @@ export default function RegistrationForm() {
   const handleSelectTimeSlot = (slot) => {
     console.log("[TableReservation] Selected time slot:", slot);
     setTimeslot(slot);
-    setIsTimeOpen(false);
   };
 
   const handleGuestsChange = (nextGuests) => {
@@ -341,64 +337,39 @@ export default function RegistrationForm() {
                 </div>
               </div>
 
-              {/* 30-Minute Time Selection (opens upon click/tap) */}
-              <div className="flex flex-col gap-2.5">
-                <span className="flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5340]">
-                  <Clock className="w-4 h-4 text-[#b5892e]" />
-                  <span>Select Time (30 min slots)</span>
-                </span>
-
-                <button
-                  type="button"
-                  aria-expanded={isTimeOpen}
-                  onClick={() => setIsTimeOpen((prev) => !prev)}
-                  className="w-full rounded-full bg-[#fdfbf7] border border-[#d4af37]/45 px-5 py-3.5 text-base font-medium text-[#14120e] flex items-center justify-between gap-3 hover:border-[#b5892e] focus:outline-none focus:border-[#b5892e] focus:ring-2 focus:ring-[#d4af37]/30 transition-all cursor-pointer active:scale-[0.99]"
+              {/* 30-Minute Time Selection (Dropdown only) */}
+              <div className="flex flex-col gap-2">
+                <label
+                  htmlFor="visit-time"
+                  className="flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5340]"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-[#b5892e] shrink-0" />
-                    <span className="font-semibold">{timeslot}</span>
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#8f6818] shrink-0 transition-transform duration-200 ${
-                      isTimeOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                  <Clock className="w-4 h-4 text-[#b5892e]" />
+                  <span>Select Time</span>
+                </label>
 
-                {isTimeOpen && (
-                  <div className="rounded-3xl border border-[#d4af37]/35 bg-[#fdfaf2] p-3 sm:p-4 shadow-lg">
-                    <div className="grid grid-cols-2 min-[420px]:grid-cols-3 sm:grid-cols-4 gap-2">
-                      {TIME_SLOTS.map((slot) => {
-                        const active = timeslot === slot;
-                        return (
-                          <button
-                            key={slot}
-                            type="button"
-                            onClick={() => handleSelectTimeSlot(slot)}
-                            style={
-                              active
-                                ? {
-                                    background:
-                                      "linear-gradient(135deg, #f7e07c 0%, #d4af37 52%, #b5892e 100%)",
-                                    borderColor: "#b5892e",
-                                    color: "#000000",
-                                  }
-                                : undefined
-                            }
-                            className={`flex items-center justify-center gap-1 rounded-full px-2.5 py-2.5 text-xs font-medium tracking-wide transition-all border cursor-pointer active:scale-[0.98] whitespace-nowrap ${
-                              active
-                                ? "gold-gradient-bg border-[#b5892e] text-black font-semibold shadow-[0_6px_16px_rgba(212,175,55,0.28)]"
-                                : "bg-white border-[#d4af37]/35 text-[#3d3629] hover:border-[#b5892e] hover:text-[#14120e]"
-                            }`}
-                          >
-                            {active && <Check className="w-3 h-3 shrink-0 stroke-[2.75]" />}
-                            <span>{slot}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+                <div className="relative">
+                  <Clock className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#b5892e]" />
+                  <select
+                    id="visit-time"
+                    name="timeslot"
+                    value={timeslot}
+                    onChange={(e) => handleSelectTimeSlot(e.target.value)}
+                    required
+                    className={`w-full appearance-none rounded-full bg-[#fdfbf7] border border-[#d4af37]/45 pl-12 pr-11 py-3.5 text-base font-medium outline-none focus:border-[#b5892e] focus:ring-2 focus:ring-[#d4af37]/30 transition-all cursor-pointer ${
+                      timeslot ? "text-[#14120e]" : "text-[#9c917a]"
+                    }`}
+                  >
+                    <option value="" disabled>
+                      Select time
+                    </option>
+                    {TIME_SLOTS.map((slot) => (
+                      <option key={slot} value={slot} className="text-[#14120e]">
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8f6818]" />
+                </div>
               </div>
 
               {/* Live Selection Summary */}
@@ -407,8 +378,13 @@ export default function RegistrationForm() {
                 <span className="font-semibold text-[#8f6818]">
                   {guests} {guests === 1 ? "Person" : "Persons"}
                 </span>{" "}
-                • <span className="font-semibold text-[#8f6818]">{cuisine}</span> •{" "}
-                <span className="font-semibold text-[#8f6818]">{timeslot}</span>
+                • <span className="font-semibold text-[#8f6818]">{cuisine}</span>
+                {timeslot ? (
+                  <>
+                    {" "}
+                    • <span className="font-semibold text-[#8f6818]">{timeslot}</span>
+                  </>
+                ) : null}
               </div>
 
               {/* Submit Button */}
