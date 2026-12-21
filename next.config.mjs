@@ -16,6 +16,7 @@ function getLocalNetworkIps() {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
+  trailingSlash: false,
   allowedDevOrigins: ["192.168.1.15", "localhost", "127.0.0.1", ...getLocalNetworkIps()],
   images: {
     unoptimized: true,
