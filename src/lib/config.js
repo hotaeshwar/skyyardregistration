@@ -13,6 +13,30 @@ export const CUISINE_OPTIONS = [
   { id: "Non-Veg", label: "Non-Veg", indicator: "non-veg" },
 ];
 
+export const OFFER_OPTIONS = [
+  {
+    id: "table-2",
+    title: "Table for 2",
+    details: "Pay ₹1,499 | Enjoy ₹1,800 credit",
+    fullText: "Table for 2 — Pay ₹1,499 | Enjoy ₹1,800 credit",
+    guests: 2,
+  },
+  {
+    id: "table-4",
+    title: "Table for 4",
+    details: "Pay ₹2,999 | Enjoy ₹3,600 credit",
+    fullText: "Table for 4 — Pay ₹2,999 | Enjoy ₹3,600 credit",
+    guests: 4,
+  },
+  {
+    id: "table-6",
+    title: "Table for 6",
+    details: "Pay ₹4,499 | Enjoy ₹5,400 credit",
+    fullText: "Table for 6 — Pay ₹4,499 | Enjoy ₹5,400 credit",
+    guests: 6,
+  },
+];
+
 export const TIME_SLOTS = [
   "11:00 AM",
   "11:30 AM",

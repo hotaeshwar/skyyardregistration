@@ -14,10 +14,15 @@ import {
   Minus,
   Plus,
   ChevronDown,
+  Sparkles,
+  Gift,
+  MapPin,
+  X,
 } from "lucide-react";
 import {
   HOTEL_CONFIG,
   CUISINE_OPTIONS,
+  OFFER_OPTIONS,
   TIME_SLOTS,
   formatReadableDate,
 } from "@/lib/config";
@@ -33,6 +38,8 @@ function getTodayIsoDate() {
 }
 
 export default function RegistrationForm() {
+  const [showIntro, setShowIntro] = useState(true);
+  const [countdown, setCountdown] = useState(5);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
@@ -40,6 +47,7 @@ export default function RegistrationForm() {
   const [timeslot, setTimeslot] = useState("");
   const [cuisine, setCuisine] = useState("Veg");
   const [guests, setGuests] = useState(1);
+  const [selectedOffer, setSelectedOffer] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -53,6 +61,25 @@ export default function RegistrationForm() {
       defaultGuests: 1,
     });
   }, []);
+
+  // 5-second countdown timer on the intro card; opens the form automatically when it ends
+  useEffect(() => {
+    if (!showIntro) return;
+    setCountdown(5);
+
+    const interval = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          setShowIntro(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [showIntro]);
 
   const handleSelectCuisine = (selected) => {
     console.log("[TableReservation] Selected cuisine:", selected);
@@ -70,6 +97,22 @@ export default function RegistrationForm() {
     setGuests(clamped);
   };
 
+  const handleSelectOfferByValue = (offerText) => {
+    console.log("[TableReservation] Selected offer:", offerText);
+    setSelectedOffer(offerText);
+    const matched = OFFER_OPTIONS.find((item) => item.fullText === offerText);
+    if (matched && matched.guests) {
+      setGuests(matched.guests);
+    }
+  };
+
+  const handleStartBooking = (offer) => {
+    if (offer) {
+      handleSelectOfferByValue(offer.fullText);
+    }
+    setShowIntro(false);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -81,6 +124,7 @@ export default function RegistrationForm() {
       guests,
       timeslot,
       cuisine,
+      selectedOffer,
     });
 
     if (!name.trim() || !phone.trim() || !date || !timeslot || !cuisine || guests < 1) {
@@ -97,6 +141,7 @@ export default function RegistrationForm() {
       `Date: ${formatReadableDate(date)}`,
       `Table Reservation: ${timeslot}`,
       `Cuisine: ${cuisine}`,
+      `Offer Package: ${selectedOffer || "Standard Table"}`,
       `Opening Hours: ${HOTEL_CONFIG.hours}`,
       "",
       "Please confirm my table reservation.",
@@ -118,6 +163,120 @@ export default function RegistrationForm() {
 
   return (
     <main className="relative min-h-[100svh] w-full bg-white px-4 py-6 sm:px-6 sm:py-10 md:px-10 md:py-12 flex flex-col items-center justify-center">
+      {/* Popup Modal Overlay for NYE Golden Night Message (5-second auto-close, no internal scroll) */}
+      {showIntro && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="The Golden Night New Year Offer"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+        >
+          <section className="gold-card relative w-full max-w-[520px] md:max-w-[640px] rounded-[2rem] bg-white p-4 sm:p-6 text-center shadow-2xl my-auto">
+            <button
+              type="button"
+              onClick={() => setShowIntro(false)}
+              aria-label="Close announcement"
+              className="absolute right-3.5 top-3.5 w-8 h-8 rounded-full border border-[#d4af37]/40 bg-[#fdfaf2] text-[#5c5340] hover:text-[#14120e] hover:border-[#b5892e] flex items-center justify-center transition-all cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            {/* Logo (logo4.png on clean white) */}
+            <div className="w-full max-w-[200px] sm:max-w-[240px] aspect-[2.7/1] mx-auto overflow-hidden flex items-center justify-center">
+              <img
+                src={HOTEL_CONFIG.logoPath}
+                alt={`${HOTEL_CONFIG.name} - ${HOTEL_CONFIG.tagline}`}
+                className="w-[162%] max-w-none h-auto object-contain"
+              />
+            </div>
+
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#fdfaf2] border border-[#d4af37]/45 px-3.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#8f6818]">
+              <Sparkles className="w-3.5 h-3.5 text-[#b5892e]" />
+              <span>THE GOLDEN NIGHT — 31st December 2026</span>
+            </div>
+
+            <h2 className="mt-2 font-serif-luxury text-xl sm:text-2xl md:text-3xl font-bold tracking-wide bg-gradient-to-r from-[#7c3f20] via-[#a85a30] to-[#683218] bg-clip-text text-transparent leading-snug">
+              ZIRAKPUR WALAYO, 2027 DI PARTY KITHE KAROGE?
+            </h2>
+
+            <p className="mt-1 text-xs sm:text-sm font-semibold text-[#14120e]">
+              Iss vaar New Year di shaam, The Sky Yard de naam! 🎉
+            </p>
+
+            <p className="mt-1.5 text-[11px] sm:text-xs text-[#5c5340] max-w-[52ch] mx-auto leading-relaxed">
+              Celebrate at Zirakpur&apos;s premium BYOB lounge with delicious food, signature mocktails, beautiful ambience and your favourite people.
+            </p>
+
+            {/* Exclusive Early-Bird Offers */}
+            <div className="mt-3.5 rounded-2xl bg-[#fdfaf2] border border-[#d4af37]/40 p-3 sm:p-4 text-left">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-[#7c3f20]">
+                  <Gift className="w-3.5 h-3.5 text-[#b5892e]" />
+                  Exclusive Early-Bird Offers
+                </span>
+                <span className="rounded-full bg-[#7c3f20]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#7c3f20]">
+                  Book by 29th December!
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-1.5">
+                {OFFER_OPTIONS.map((offer) => (
+                  <button
+                    key={offer.id}
+                    type="button"
+                    onClick={() => handleStartBooking(offer)}
+                    className="w-full rounded-full bg-white border border-[#d4af37]/45 hover:border-[#b5892e] hover:bg-[#fcf6e3] px-3.5 py-2 text-left flex flex-wrap items-center justify-between gap-1 transition-all cursor-pointer active:scale-[0.99]"
+                  >
+                    <span className="text-xs font-bold text-[#14120e]">
+                      {offer.title}
+                    </span>
+                    <span className="text-xs font-semibold text-[#8f6818]">
+                      {offer.details}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-2 text-center text-[11px] font-medium text-[#5c5340]">
+                Food &amp; mocktail credit.
+              </p>
+            </div>
+
+            {/* Venue & Contact */}
+            <div className="mt-3 space-y-0.5 text-[11px] text-[#5c5340]">
+              <p className="inline-flex items-center justify-center gap-1 font-medium text-[#14120e]">
+                <MapPin className="w-3.5 h-3.5 text-[#b5892e] shrink-0" />
+                <span>The Sky Yard Lounge, PR-7 Airport Road, Zirakpur</span>
+              </p>
+              <p>
+                Call/WhatsApp: <span className="font-semibold text-[#14120e]">6284359871</span>
+              </p>
+              <p className="italic text-[#7c3f20]">
+                Apne yaaran nu tag karo, table book karo te 2027 da welcome shandaar banao!
+              </p>
+            </div>
+
+            {/* 5-Second Countdown Indicator & Progress Bar */}
+            <div className="mt-3 flex flex-col items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/45 bg-[#fdfaf2] px-3.5 py-1 text-[11px] font-semibold text-[#8f6818]">
+                <Clock className="w-3.5 h-3.5 text-[#b5892e]" />
+                <span>Opening reservation form in {countdown}s...</span>
+              </span>
+              <div className="w-full max-w-[220px] h-1.5 rounded-full bg-[#f3ead3] overflow-hidden">
+                <div
+                  className="h-full gold-gradient-bg transition-all duration-1000 ease-linear"
+                  style={{ width: `${((5 - countdown) / 5) * 100}%` }}
+                />
+              </div>
+            </div>
+
+            <p className="mt-2 text-[10px] text-[#7a6f59]">
+              Subject to availability and booking terms.
+            </p>
+          </section>
+        </div>
+      )}
+
       {/* Main Responsive Card (Mobile, iPad Mini, iPad Air, iPad Pro, Desktop) */}
       <section className="gold-card w-full max-w-[540px] md:max-w-[700px] lg:max-w-[1000px] rounded-[2rem] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -156,6 +315,14 @@ export default function RegistrationForm() {
                 <Clock className="w-3.5 h-3.5 text-[#b5892e]" />
                 <span>Open: {HOTEL_CONFIG.hours}</span>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setShowIntro(true)}
+                className="mt-3 rounded-full border border-[#d4af37]/45 bg-[#fdfaf2] px-4 py-1.5 text-[11px] font-semibold text-[#8f6818] hover:border-[#b5892e] transition-all cursor-pointer"
+              >
+                View NYE Golden Night Offers
+              </button>
             </div>
 
             {/* Bottom Cardless Food Image */}
@@ -180,7 +347,7 @@ export default function RegistrationForm() {
                   Reservation Details
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-[#5c5340]">
-                  Enter your name, contact number, date, cuisine, and preferred time.
+                  Enter your name, contact number, date, offer, cuisine, and preferred time.
                 </p>
               </div>
 
@@ -283,6 +450,38 @@ export default function RegistrationForm() {
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
+                </div>
+              </div>
+
+              {/* Exclusive Early-Bird Offer Package (hidden inside dropdown, opens only when selected) */}
+              <div className="flex flex-col gap-2">
+                <label
+                  htmlFor="early-bird-offer"
+                  className="flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5340]"
+                >
+                  <Gift className="w-4 h-4 text-[#b5892e]" />
+                  <span>Early-Bird Offer Package</span>
+                </label>
+
+                <div className="relative">
+                  <Gift className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#b5892e]" />
+                  <select
+                    id="early-bird-offer"
+                    name="offer"
+                    value={selectedOffer}
+                    onChange={(e) => handleSelectOfferByValue(e.target.value)}
+                    className={`w-full appearance-none rounded-full bg-[#fdfbf7] border border-[#d4af37]/45 pl-12 pr-11 py-3.5 text-base font-medium outline-none focus:border-[#b5892e] focus:ring-2 focus:ring-[#d4af37]/30 transition-all cursor-pointer truncate ${
+                      selectedOffer ? "text-[#14120e]" : "text-[#9c917a]"
+                    }`}
+                  >
+                    <option value="">Select early-bird offer (optional)</option>
+                    {OFFER_OPTIONS.map((offer) => (
+                      <option key={offer.id} value={offer.fullText} className="text-[#14120e]">
+                        {offer.fullText}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8f6818]" />
                 </div>
               </div>
 
@@ -410,10 +609,6 @@ export default function RegistrationForm() {
           </div>
         </div>
       </section>
-
-      <footer className="mt-6 text-center text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#7a6f59]">
-        © {new Date().getFullYear()} {HOTEL_CONFIG.name} | {HOTEL_CONFIG.tagline}
-      </footer>
     </main>
   );
 }
