@@ -1,7 +1,7 @@
 export const HOTEL_CONFIG = {
   name: "The Sky Yard",
   tagline: "Fine Dine | Bar | Lounge | Cafe",
-  hours: "11:00 AM - 11:30 PM",
+  hours: "1:00 PM - 1:00 AM",
   whatsappNumber: "916284359871",
   displayPhone: "+91 6284 359 871",
   logoPath: "/logo4.png",
@@ -38,10 +38,6 @@ export const OFFER_OPTIONS = [
 ];
 
 export const TIME_SLOTS = [
-  "11:00 AM",
-  "11:30 AM",
-  "12:00 PM",
-  "12:30 PM",
   "01:00 PM",
   "01:30 PM",
   "02:00 PM",
@@ -64,6 +60,9 @@ export const TIME_SLOTS = [
   "10:30 PM",
   "11:00 PM",
   "11:30 PM",
+  "12:00 AM",
+  "12:30 AM",
+  "01:00 AM",
 ];
 
 export function formatReadableDate(isoDate) {
