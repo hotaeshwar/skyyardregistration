@@ -242,11 +242,15 @@ export default function RegistrationForm() {
               </p>
             </div>
 
-            {/* Venue & Contact */}
+            {/* Venue, Timings & Contact */}
             <div className="mt-3 space-y-0.5 text-[11px] text-[#5c5340]">
               <p className="inline-flex items-center justify-center gap-1 font-medium text-[#14120e]">
                 <MapPin className="w-3.5 h-3.5 text-[#b5892e] shrink-0" />
                 <span>The Sky Yard Lounge, PR-7 Airport Road, Zirakpur</span>
+              </p>
+              <p className="flex items-center justify-center gap-1 font-medium text-[#14120e]">
+                <Clock className="w-3.5 h-3.5 text-[#b5892e] shrink-0" />
+                <span>Opening &amp; Closing Time: 1:00 PM – 1:00 AM</span>
               </p>
               <p>
                 Call/WhatsApp: <span className="font-semibold text-[#14120e]">6284359871</span>
