@@ -319,14 +319,6 @@ export default function RegistrationForm() {
                 <Clock className="w-3.5 h-3.5 text-[#b5892e]" />
                 <span>Open: {HOTEL_CONFIG.hours}</span>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setShowIntro(true)}
-                className="mt-3 rounded-full border border-[#d4af37]/45 bg-[#fdfaf2] px-4 py-1.5 text-[11px] font-semibold text-[#8f6818] hover:border-[#b5892e] transition-all cursor-pointer"
-              >
-                View NYE Golden Night Offers
-              </button>
             </div>
 
             {/* Bottom Cardless Food Image */}
