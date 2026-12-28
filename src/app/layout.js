@@ -29,8 +29,9 @@ export const metadata = {
     images: [HOTEL_CONFIG.logoPath],
   },
   icons: {
-    icon: HOTEL_CONFIG.logoPath,
-    apple: HOTEL_CONFIG.logoPath,
+    icon: "/skylogo.jpeg",
+    shortcut: "/skylogo.jpeg",
+    apple: "/skylogo.jpeg",
   },
 };
 
@@ -45,6 +46,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href="/skylogo.jpeg" type="image/jpeg" />
+        <link rel="shortcut icon" href="/skylogo.jpeg" type="image/jpeg" />
+        <link rel="apple-touch-icon" href="/skylogo.jpeg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
